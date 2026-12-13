@@ -14,4 +14,5 @@ build/make-menu-icon "$APP/Contents/Resources/MenuIcon.pdf"
 cp Info.plist "$APP/Contents/Info.plist"
 codesign --force --sign "${SCREEN_CLEAN_SIGNING_IDENTITY:--}" "$APP"
 codesign --verify --strict "$APP"
-ditto -c -k --sequesterRsrc --keepParent "$APP" dist/Cleaning-Helper-1.0.17-macOS15plus-arm64.zip
+VERSION=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Info.plist)
+ditto -c -k --sequesterRsrc --keepParent "$APP" "dist/Cleaning-Helper-$VERSION-macOS15plus-arm64.zip"

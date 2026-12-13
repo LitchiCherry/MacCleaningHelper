@@ -1,4 +1,6 @@
-Cleaning Helper · Mac 清洁助手 1.0.17
+Cleaning Helper · Mac 清洁助手 1.0.18
+
+- 修复控制面板标题栏与内容区背景色不一致，适配浅色与深色模式。
 
 - Apple Silicon，最低 macOS 15.0。
 - 黑色清洁遮罩与键盘锁定，支持多显示器。

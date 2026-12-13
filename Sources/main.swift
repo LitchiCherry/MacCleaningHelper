@@ -88,7 +88,7 @@ struct PermissionView: View {
             }.padding(.top, 6)
         }.padding(.horizontal, 14).padding(.top, 6).padding(.bottom, 6)
             .frame(width: 400).fixedSize(horizontal: true, vertical: true)
-            .background(Color(nsColor: .windowBackgroundColor))
+            // Let the window paint one adaptive background for the title bar and content.
     }
     private func utility(_ title: String, _ symbol: String, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
@@ -343,6 +343,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.title = "Mac 清洁助手"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
+        window.backgroundColor = .windowBackgroundColor
+        window.titlebarSeparatorStyle = .none
         window.isReleasedWhenClosed = false
         window.standardWindowButton(.miniaturizeButton)?.isHidden = true
         window.standardWindowButton(.zoomButton)?.isHidden = true
