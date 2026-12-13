@@ -21,6 +21,7 @@
 - 控制面板提供权限重新检测、重启和退出。
 
 ## 使用
+<img width="800" height="300" alt="image" src="https://github.com/user-attachments/assets/87d3848e-bbd2-4973-84dd-c144c572c128" />
 
 1. 点击菜单栏图标打开控制面板。
 2. 根据需要勾选“清洁期间停止休眠”，点击“开始清洁”。
