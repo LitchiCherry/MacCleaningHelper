@@ -326,6 +326,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let welcome {
             refreshPermission()
             sizePanelToContent(welcome)
+            positionPanelBelowStatusItem(welcome)
             NSApp.activate(ignoringOtherApps: true)
             welcome.makeKeyAndOrderFront(nil)
             return
@@ -352,10 +353,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         window.isRestorable = false
         sizePanelToContent(window)
         welcome = window
-        window.center()
+        positionPanelBelowStatusItem(window)
         NSApp.activate(ignoringOtherApps: true)
         window.makeKeyAndOrderFront(nil)
         startupLogger.notice("Status item and welcome window ready")
+    }
+
+    private func positionPanelBelowStatusItem(_ window: NSWindow) {
+        guard let button = item.button, let statusWindow = button.window else { return }
+        let anchor = statusWindow.convertToScreen(button.convert(button.bounds, to: nil))
+        let screen = NSScreen.screens.first { $0.frame.intersects(anchor) } ?? statusWindow.screen
+        guard let screen else { return }
+        let visible = screen.visibleFrame
+        let size = window.frame.size
+        // AppKit screen coordinates increase upwards. Align the panel's top-right
+        // with the status button's bottom-right, keeping it inside that display.
+        let x = min(max(anchor.maxX - size.width, visible.minX), max(visible.minX, visible.maxX - size.width))
+        let top = min(anchor.minY - 4, visible.maxY)
+        let y = max(visible.minY, top - size.height)
+        window.setFrameOrigin(NSPoint(x: x, y: y))
     }
 
     private func sizePanelToContent(_ window: NSWindow) {
